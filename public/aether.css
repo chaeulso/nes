@@ -1,0 +1,941 @@
+/* =============================================================
+   AETHER THEME v3.0 — Full Pterodactyl remake
+   Single CSS, no JS required for visual styling.
+   Loaded via dashboard.css (auto-imported to React bundle).
+   Applied to ALL Pterodactyl pages (dashboard, login, admin)
+   because Pterodactyl's templates/wrapper.blade.php is the parent
+   of every page including auth.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap');
+
+/* ---------- LIGHT TOKENS ---------- */
+:root, :root.aether-light, html[data-aether-theme="light"] {
+  --aether-accent-1: #4f7cff;
+  --aether-accent-2: #7cc2ff;
+  --aether-accent-grad: linear-gradient(135deg, var(--aether-accent-1), var(--aether-accent-2));
+  --aether-accent-soft: color-mix(in srgb, var(--aether-accent-1) 13%, transparent);
+
+  --aether-page-bg: #edf3ff;
+  --aether-glass-bg: rgba(255, 255, 255, 0.78);
+  --aether-glass-bg-strong: rgba(255, 255, 255, 0.92);
+  --aether-glass-border: rgba(255, 255, 255, 0.85);
+  --aether-glass-blur: blur(20px) saturate(1.5);
+
+  --aether-shadow: 0 8px 32px -8px rgba(48, 87, 196, 0.10), 0 1px 3px rgba(48, 87, 196, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --aether-shadow-lift: 0 20px 48px -14px rgba(48, 87, 196, 0.22), 0 1px 3px rgba(48, 87, 196, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --aether-glow: 0 10px 24px -8px color-mix(in srgb, var(--aether-accent-1) 70%, transparent);
+
+  --aether-text: #2b3a67;
+  --aether-text-strong: #1e293b;
+  --aether-text-mid: #334155;
+  --aether-text-soft: #475569;
+  --aether-text-muted: #64748b;
+  --aether-text-sub: #94a3b8;
+  --aether-text-faint: #cbd5e1;
+  --aether-text-on-accent: #ffffff;
+
+  --aether-input-bg: rgba(255, 255, 255, 0.85);
+  --aether-input-border: rgba(120, 145, 220, 0.30);
+  --aether-input-text: #24335e;
+  --aether-input-placeholder: #8ba0d8;
+
+  --aether-online: #34d399;
+  --aether-online-text: #059669;
+  --aether-starting: #fbbf24;
+  --aether-starting-text: #d97706;
+  --aether-stopped: #fb7185;
+  --aether-stopped-text: #e11d48;
+  --aether-offline: #94a3b8;
+  --aether-offline-text: #64748b;
+
+  --aether-divider: rgba(120, 145, 220, 0.18);
+  --aether-divider-soft: rgba(120, 145, 220, 0.10);
+
+  --aether-bg-grad-1: rgba(124, 194, 255, 0.42);
+  --aether-bg-grad-2: rgba(79, 124, 255, 0.26);
+  --aether-bg-grad-3: rgba(129, 140, 248, 0.20);
+  --aether-bg-base-1: #f4f8ff;
+  --aether-bg-base-2: #e9f0fe;
+
+  --aether-sun-color: #FFD66B;
+  --aether-sun-glow: #FFE89A;
+  --aether-cloud-color: rgba(255, 255, 255, 0.85);
+
+  --aether-radius-card: 20px;
+  --aether-radius-ctl: 12px;
+  --aether-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --aether-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --aether-font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+  --aether-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --aether-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ---------- DARK TOKENS ---------- */
+:root.aether-dark, html[data-aether-theme="dark"] {
+  --aether-accent-1: #7AA2FF;
+  --aether-accent-2: #A8D5FF;
+  --aether-accent-grad: linear-gradient(135deg, var(--aether-accent-1), var(--aether-accent-2));
+  --aether-accent-soft: color-mix(in srgb, var(--aether-accent-1) 18%, transparent);
+
+  --aether-page-bg: #0a1024;
+  --aether-glass-bg: rgba(22, 30, 56, 0.72);
+  --aether-glass-bg-strong: rgba(15, 22, 44, 0.92);
+  --aether-glass-border: rgba(255, 255, 255, 0.10);
+  --aether-glass-blur: blur(20px) saturate(1.4);
+
+  --aether-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --aether-shadow-lift: 0 20px 48px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --aether-glow: 0 10px 24px -8px color-mix(in srgb, var(--aether-accent-1) 60%, transparent);
+
+  --aether-text: #c8d3ee;
+  --aether-text-strong: #f1f5ff;
+  --aether-text-mid: #e2e8f0;
+  --aether-text-soft: #cbd5e1;
+  --aether-text-muted: #8b9bc4;
+  --aether-text-sub: #64748b;
+  --aether-text-faint: #475569;
+  --aether-text-on-accent: #ffffff;
+
+  --aether-input-bg: rgba(15, 22, 44, 0.75);
+  --aether-input-border: rgba(122, 162, 255, 0.22);
+  --aether-input-text: #e6ecff;
+  --aether-input-placeholder: #64748b;
+
+  --aether-online: #4ade80;
+  --aether-starting: #fbbf24;
+  --aether-stopped: #fb7185;
+  --aether-offline: #94a3b8;
+
+  --aether-divider: rgba(122, 162, 255, 0.15);
+  --aether-divider-soft: rgba(122, 162, 255, 0.08);
+
+  --aether-bg-grad-1: rgba(122, 162, 255, 0.20);
+  --aether-bg-grad-2: rgba(60, 90, 170, 0.24);
+  --aether-bg-grad-3: rgba(110, 80, 200, 0.18);
+  --aether-bg-base-1: #0a1024;
+  --aether-bg-base-2: #060a18;
+
+  --aether-star-color: #ffffff;
+  --aether-star-glow: #7AA2FF;
+}
+
+/* =========================================================
+   PAGE BACKGROUND
+   Force Aether gradient. Pterodactyl sets body class like
+   bg-neutral-50, bg-neutral-900, tw-bg-*, skin-blue. We
+   override ALL of them with high specificity.
+   ========================================================= */
+html, html body, body {
+  background-color: var(--aether-page-bg) !important;
+  color: var(--aether-text) !important;
+  font-family: var(--aether-font-body) !important;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden !important;
+  max-width: 100vw;
+}
+body {
+  background-image:
+    radial-gradient(1200px 600px at 88% -10%, var(--aether-bg-grad-1), transparent 60%),
+    radial-gradient(900px 540px at -10% 18%, var(--aether-bg-grad-2), transparent 55%),
+    radial-gradient(800px 720px at 55% 110%, var(--aether-bg-grad-3), transparent 60%),
+    linear-gradient(180deg, var(--aether-bg-base-1) 0%, var(--aether-bg-base-2) 100%) !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  min-height: 100vh;
+  position: relative;
+}
+/* Defeat Pterodactyl body classes */
+body.bg-neutral-50, body.bg-neutral-100, body.bg-neutral-200, body.bg-neutral-300,
+body.bg-neutral-400, body.bg-neutral-500, body.bg-neutral-600, body.bg-neutral-700,
+body.bg-neutral-800, body.bg-neutral-900, body.bg-black, body.bg-white,
+body.tw-bg-neutral-50, body.tw-bg-neutral-900, body.tw-bg-black,
+body.skin-blue, body[class*="bg-neutral"], body[class*="tw-bg-neutral"] {
+  background-color: var(--aether-page-bg) !important;
+  background-image:
+    radial-gradient(1200px 600px at 88% -10%, var(--aether-bg-grad-1), transparent 60%),
+    radial-gradient(900px 540px at -10% 18%, var(--aether-bg-grad-2), transparent 55%),
+    radial-gradient(800px 720px at 55% 110%, var(--aether-bg-grad-3), transparent 60%),
+    linear-gradient(180deg, var(--aether-bg-base-1) 0%, var(--aether-bg-base-2) 100%) !important;
+  background-attachment: fixed !important;
+}
+
+html { scroll-behavior: smooth; }
+::selection { background: color-mix(in srgb, var(--aether-accent-1) 22%, transparent); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--aether-divider); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--aether-accent-1) 40%, transparent); }
+
+/* =========================================================
+   #app — transparent so body gradient shows through
+   ========================================================= */
+#app, #app > div:first-child, #app > div:first-child > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* =========================================================
+   TEXT — Aether typography override
+   ========================================================= */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--aether-font-display) !important;
+  letter-spacing: -0.01em;
+}
+.tw-text-neutral-50, .tw-text-neutral-100, .tw-text-neutral-200, .tw-text-neutral-300, .tw-text-white,
+.tw-text-gray-50, .tw-text-gray-100, .tw-text-gray-200, .tw-text-gray-300,
+.text-white, .text-gray-50, .text-gray-100, .text-gray-200, .text-gray-300 {
+  color: var(--aether-text-strong) !important;
+}
+p, span, li, td, th, label, .tw-text-neutral-400, .tw-text-neutral-500, .tw-text-gray-400, .tw-text-gray-500,
+.text-gray-400, .text-gray-500 {
+  color: var(--aether-text-soft) !important;
+}
+small, .tw-text-neutral-600, .tw-text-gray-600, .text-gray-600 {
+  color: var(--aether-text-muted) !important;
+}
+.tw-text-neutral-700, .tw-text-gray-700, .text-gray-700 { color: var(--aether-text-mid) !important; }
+.tw-text-slate-400, .tw-text-gray-400, .text-gray-400 { color: var(--aether-text-muted) !important; }
+.tw-text-slate-500, .tw-text-gray-500, .text-gray-500 { color: var(--aether-text-muted) !important; }
+.tw-text-slate-600, .tw-text-gray-600, .text-gray-600 { color: var(--aether-text-soft) !important; }
+.tw-text-slate-700, .tw-text-gray-700, .text-gray-700 { color: var(--aether-text-mid) !important; }
+.tw-text-slate-800, .tw-text-gray-800, .text-gray-800 { color: var(--aether-text-strong) !important; }
+.tw-text-slate-200, .tw-text-slate-100, .tw-text-slate-50, .tw-text-gray-200, .tw-text-gray-100, .tw-text-gray-50 {
+  color: var(--aether-text-strong) !important;
+}
+.tw-text-neutral-50, .tw-text-neutral-100, .tw-text-neutral-200, .tw-text-neutral-300, .tw-text-neutral-400, .tw-text-neutral-500, .tw-text-neutral-600, .tw-text-neutral-700, .tw-text-neutral-800, .tw-text-neutral-900,
+.text-neutral-50, .text-neutral-100, .text-neutral-200, .text-neutral-300, .text-neutral-400, .text-neutral-500, .text-neutral-600, .text-neutral-700, .text-neutral-800, .text-neutral-900 {
+  color: var(--aether-text) !important;
+}
+.tw-text-green-500, .text-green-500 { color: var(--aether-online) !important; }
+.tw-text-amber-500, .tw-text-yellow-500, .text-amber-500 { color: var(--aether-starting) !important; }
+.tw-text-rose-500, .tw-text-red-500, .text-rose-500 { color: var(--aether-stopped) !important; }
+
+a { color: var(--aether-accent-1) !important; transition: color 0.2s ease; }
+a:hover { color: color-mix(in srgb, var(--aether-accent-1) 80%, #000) !important; }
+
+table { color: var(--aether-text) !important; }
+thead th, thead td { color: var(--aether-text-strong) !important; border-bottom: 1px solid var(--aether-divider) !important; font-family: var(--aether-font-display); font-weight: 700; }
+tbody tr { border-bottom: 1px solid var(--aether-divider-soft) !important; }
+tbody tr:hover { background: color-mix(in srgb, var(--aether-accent-1) 6%, transparent) !important; }
+.tw-border-neutral-700, .tw-border-neutral-800, .tw-border-neutral-900, .border-neutral-700, .border-neutral-800, .border-neutral-900 { border-color: var(--aether-divider) !important; }
+
+/* =========================================================
+   PTERODACTYL FORM ELEMENTS — Aether glass
+   ========================================================= */
+button[type="submit"], .btn-primary, [class*="Button--primary"], [class*="primary"]:not([class*="border"]):not([class*="text"]), .tw-bg-blue-500, .tw-bg-blue-600, .tw-bg-blue-700 {
+  background-image: var(--aether-accent-grad) !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  color: #fff !important;
+  border-radius: var(--aether-radius-ctl) !important;
+  box-shadow: var(--aether-glow) !important;
+  font-weight: 600;
+}
+button[type="submit"]:hover, .btn-primary:hover, [class*="Button--primary"]:hover { filter: brightness(1.08) !important; transform: translateY(-1px); }
+
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="search"], textarea, select, .tw-bg-neutral-700, .tw-bg-neutral-800, .tw-form-input, [class*="Input"], [class*="TextInput"] {
+  background: var(--aether-input-bg) !important;
+  border: 1px solid var(--aether-input-border) !important;
+  color: var(--aether-input-text) !important;
+  border-radius: 12px !important;
+  font-family: inherit !important;
+}
+input::placeholder, textarea::placeholder { color: var(--aether-input-placeholder) !important; }
+input:focus, textarea:focus, select:focus, .tw-form-input:focus, [class*="Input"]:focus {
+  border-color: var(--aether-accent-1) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--aether-accent-1) 14%, transparent) !important;
+  outline: none !important;
+}
+
+[class*="Modal"], [class*="modal"], [role="dialog"] {
+  background: var(--aether-glass-bg-strong) !important;
+  -webkit-backdrop-filter: var(--aether-glass-blur) !important;
+  backdrop-filter: var(--aether-glass-blur) !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  color: var(--aether-text) !important;
+  border-radius: var(--aether-radius-card) !important;
+  box-shadow: var(--aether-shadow-lift) !important;
+}
+footer, [class*="Footer"] { color: var(--aether-text-muted) !important; }
+
+/* =========================================================
+   HIDE PTERODACTYL NAVIGATION BAR (topbar)
+   Pure CSS approach. Pterodactyl 1.11.5 has NavigationBar
+   as styled-component with hashed class containing "NavigationBar".
+   ========================================================= */
+[class*="NavigationBar"]:not([data-aether-killed="1"]) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  top: -9999px !important;
+}
+[data-aether-killed="1"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* =========================================================
+   PTERODACTYL DASHBOARD PANELS — Aether glass
+   ========================================================= */
+#app main, #app [class*="ContentContainer"], #app [class*="LayoutContent"] {
+  background: transparent !important;
+  color: var(--aether-text) !important;
+  padding-left: 280px !important;
+  padding-right: 0 !important;
+  transition: padding-left 0.45s var(--aether-ease) !important;
+  min-height: 100vh !important;
+  max-width: 100vw !important;
+  width: 100% !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+  position: relative;
+  z-index: 30;
+}
+@media (max-width: 1023px) {
+  #app main, #app [class*="ContentContainer"], #app [class*="LayoutContent"] {
+    padding-left: 0 !important;
+    max-width: 100vw !important;
+  }
+}
+.aether-sidebar-collapsed #app main,
+.aether-sidebar-collapsed #app [class*="ContentContainer"],
+.aether-sidebar-collapsed #app [class*="LayoutContent"] {
+  padding-left: 24px !important;
+}
+@media (max-width: 1023px) {
+  .aether-sidebar-collapsed #app main,
+  .aether-sidebar-collapsed #app [class*="ContentContainer"],
+  .aether-sidebar-collapsed #app [class*="LayoutContent"] { padding-left: 0 !important; }
+}
+
+/* Stat blocks */
+.stat_block, [class*="stat_block"], [class*="stat-block"], [class*="StatBlock"] {
+  background: var(--aether-glass-bg) !important;
+  -webkit-backdrop-filter: var(--aether-glass-blur) !important;
+  backdrop-filter: var(--aether-glass-blur) !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  border-radius: var(--aether-radius-card) !important;
+  box-shadow: var(--aether-shadow) !important;
+  color: var(--aether-text-strong) !important;
+  padding: 1rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.875rem !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.25s var(--aether-ease), box-shadow 0.25s var(--aether-ease) !important;
+}
+.stat_block:hover, [class*="stat_block"]:hover { transform: translateY(-2px); box-shadow: var(--aether-shadow-lift) !important; }
+
+/* Status bar in stat blocks */
+.status_bar, [class*="status_bar"], [class*="status-bar"] {
+  background: var(--aether-accent-grad) !important;
+  width: 4px !important;
+  height: 60% !important;
+  border-radius: 4px !important;
+  flex: none !important;
+}
+.status_bar.bg-red-500, .status_bar.tw-bg-red-500,
+[class*="status_bar"].bg-red-500, [class*="status-bar"].bg-red-500,
+[class*="status_bar"].tw-bg-red-500, [class*="status-bar"].tw-bg-red-500 { background: var(--aether-stopped) !important; }
+.status_bar.bg-yellow-500, .status_bar.bg-amber-500, .status_bar.tw-bg-yellow-500, .status_bar.tw-bg-amber-500,
+[class*="status_bar"].bg-yellow-500, [class*="status_bar"].bg-amber-500,
+[class*="status-bar"].bg-yellow-500, [class*="status-bar"].bg-amber-500,
+[class*="status_bar"].tw-bg-yellow-500, [class*="status_bar"].tw-bg-amber-500,
+[class*="status-bar"].tw-bg-yellow-500, [class*="status-bar"].tw-bg-amber-500 { background: var(--aether-starting) !important; }
+.status_bar.bg-green-500, .status_bar.tw-bg-green-500,
+[class*="status_bar"].bg-green-500, [class*="status-bar"].bg-green-500,
+[class*="status_bar"].tw-bg-green-500, [class*="status-bar"].tw-bg-green-500 { background: var(--aether-online) !important; }
+
+/* Status indicator boxes */
+.StatusIndicatorBox, [class*="status_indicator"], [class*="status-indicator"] {
+  background: var(--aether-glass-bg) !important;
+  -webkit-backdrop-filter: var(--aether-glass-blur) !important;
+  backdrop-filter: var(--aether-glass-blur) !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  border-radius: var(--aether-radius-ctl) !important;
+  box-shadow: var(--aether-shadow) !important;
+  color: var(--aether-text) !important;
+  padding: 1rem 1.25rem !important;
+  transition: all 0.3s var(--aether-ease) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+.StatusIndicatorBox::before, [class*="status_indicator"]::before, [class*="status-indicator"]::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: -50% -50% auto auto !important;
+  width: 160px !important;
+  height: 160px !important;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aether-accent-1) 22%, transparent), transparent 70%) !important;
+  pointer-events: none !important;
+}
+.StatusIndicatorBox > *, [class*="status_indicator"] > *, [class*="status-indicator"] > * { position: relative !important; z-index: 1; }
+.StatusIndicatorBox:hover, [class*="status_indicator"]:hover, [class*="status-indicator"]:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--aether-shadow-lift) !important;
+}
+
+/* GreyRowBox */
+[class*="GreyRowBox"], [class*="grey_row_box"], [class*="grey-row-box"] {
+  background: var(--aether-glass-bg) !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  border-radius: var(--aether-radius-ctl) !important;
+  color: var(--aether-text) !important;
+  transition: all 0.3s var(--aether-ease) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+[class*="GreyRowBox"] > *, [class*="grey_row_box"] > *, [class*="grey-row-box"] > * { position: relative !important; z-index: 1; }
+[class*="GreyRowBox"]:hover, [class*="grey_row_box"]:hover, [class*="grey-row-box"]:hover {
+  background: color-mix(in srgb, var(--aether-accent-1) 8%, transparent) !important;
+  border-color: color-mix(in srgb, var(--aether-accent-1) 30%, transparent) !important;
+}
+
+/* Server content block */
+[class*="ServerContentBlock"], [class*="server_content_block"], [class*="server-content-block"] {
+  background: var(--aether-glass-bg-strong) !important;
+  -webkit-backdrop-filter: var(--aether-glass-blur) !important;
+  backdrop-filter: var(--aether-glass-blur) !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  border-radius: var(--aether-radius-card) !important;
+  box-shadow: var(--aether-shadow) !important;
+  color: var(--aether-text) !important;
+}
+[class*="PageContentBlock"], [class*="page_content_block"], [class*="page-content-block"] {
+  background: transparent !important;
+  color: var(--aether-text) !important;
+}
+[class*="ContentContainer"], [class*="content_container"] { background: transparent !important; color: var(--aether-text) !important; }
+
+/* Generic content boxes */
+[class*="ContentBox"], [class*="content-box"], .content-box,
+.tw-bg-neutral-700\/50, .tw-bg-neutral-800\/50,
+[class*="Panel"], [class*="Card"] {
+  background: var(--aether-glass-bg) !important;
+  -webkit-backdrop-filter: var(--aether-glass-blur) !important;
+  backdrop-filter: var(--aether-glass-blur) !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  border-radius: var(--aether-radius-card) !important;
+  box-shadow: var(--aether-shadow) !important;
+  color: var(--aether-text) !important;
+  transition: transform 0.35s var(--aether-ease), box-shadow 0.35s var(--aether-ease);
+  position: relative;
+  overflow: hidden;
+}
+[class*="ContentBox"]:hover, [class*="content-box"]:hover { transform: translateY(-3px); box-shadow: var(--aether-shadow-lift) !important; }
+
+/* Server row */
+[class*="ServerRow"], [class*="server-row"], .ServerRow, .tw-bg-neutral-700 {
+  background: var(--aether-glass-bg) !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  border-radius: var(--aether-radius-ctl) !important;
+  color: var(--aether-text) !important;
+  transition: all 0.3s var(--aether-ease) !important;
+  position: relative;
+  overflow: hidden;
+}
+[class*="ServerRow"]:hover, .ServerRow:hover, .tw-bg-neutral-700:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--aether-shadow-lift) !important;
+  border-color: color-mix(in srgb, var(--aether-accent-1) 40%, transparent) !important;
+}
+
+/* Sub-navigation bar (server detail tabs) */
+[class*="SubNavigation"], [class*="sub-navigation"], [class*="sub_navigation"] {
+  background: var(--aether-glass-bg) !important;
+  border-bottom: 1px solid var(--aether-glass-border) !important;
+  color: var(--aether-text) !important;
+  -webkit-backdrop-filter: var(--aether-glass-blur) !important;
+  backdrop-filter: var(--aether-glass-blur) !important;
+}
+[class*="SubNavigation"] a, [class*="sub-navigation"] a, [class*="sub_navigation"] a {
+  color: var(--aether-text-soft) !important;
+  transition: all 0.2s ease !important;
+}
+[class*="SubNavigation"] a:hover, [class*="sub-navigation"] a:hover, [class*="sub_navigation"] a:hover { color: var(--aether-text-strong) !important; }
+[class*="SubNavigation"] a.active, [class*="sub-navigation"] a.active, [class*="sub_navigation"] a.active {
+  color: var(--aether-text-strong) !important;
+  box-shadow: inset 0 -2px 0 var(--aether-accent-1) !important;
+}
+
+/* =========================================================
+   LOGIN PAGE — pure CSS via :has() + body class fallback
+   Pterodactyl 1.11.5 auth pages have body.bg-neutral-900 and
+   a form with input[name="username"] (login) or
+   input[name="email"] (password reset) or input[name="token"]
+   (checkpoint).
+   ========================================================= */
+body:has(form input[name="username"]),
+body:has(form input[name="email"]),
+body:has(form input[name="token"]) {
+  overflow: hidden !important;
+}
+/* Fallback for browsers without :has() — body class triggers the
+   same base look (still uses :has() for form details, but body gets
+   the aurora + flex layout from bg-neutral-900 match) */
+body.bg-neutral-900 {
+  overflow: hidden !important;
+}
+@supports selector(:has(*)) {
+  body:has(form input[name="username"]) #app,
+  body:has(form input[name="email"]) #app,
+  body:has(form input[name="token"]) #app {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+    padding: 24px !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+}
+/* Auth pages always have bg-neutral-900 — make #app a centered flex
+   container even without :has() (best-effort layout) */
+body.bg-neutral-900 #app {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 100vh !important;
+  padding: 24px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* The login card is the closest form ancestor that has direct
+   form children + some surrounding content. */
+form:has(input[name="username"]):not([data-aether-bypass]),
+form:has(input[name="email"]):not([data-aether-bypass]),
+form:has(input[name="token"]):not([data-aether-bypass]) {
+  background: var(--aether-glass-bg-strong) !important;
+  -webkit-backdrop-filter: var(--aether-glass-blur) !important;
+  backdrop-filter: var(--aether-glass-blur) !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  border-radius: 28px !important;
+  box-shadow:
+    0 32px 80px -20px color-mix(in srgb, var(--aether-accent-1) 36%, transparent),
+    0 12px 40px -10px rgba(48, 87, 196, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  color: var(--aether-text) !important;
+  padding: 40px 44px !important;
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 1;
+  margin: 0 auto !important;
+  max-width: 460px !important;
+  width: 100% !important;
+  display: block !important;
+  animation: aether-login-card-in 0.6s var(--aether-ease-bounce) both;
+}
+@keyframes aether-login-card-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Aurora orbs in the body for login */
+body:has(form input[name="username"])::before,
+body:has(form input[name="email"])::before,
+body:has(form input[name="token"])::before {
+  content: '' !important;
+  position: fixed !important;
+  top: -200px !important; left: -200px !important;
+  width: 540px !important; height: 540px !important;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aether-accent-1) 55%, transparent), transparent 70%) !important;
+  filter: blur(60px) !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  opacity: 0.6 !important;
+  animation: aether-login-aurora 14s ease-in-out infinite !important;
+}
+body:has(form input[name="username"])::after,
+body:has(form input[name="email"])::after,
+body:has(form input[name="token"])::after {
+  content: '' !important;
+  position: fixed !important;
+  bottom: -240px !important; right: -240px !important;
+  width: 640px !important; height: 640px !important;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aether-accent-2) 45%, transparent), transparent 70%) !important;
+  filter: blur(60px) !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  opacity: 0.5 !important;
+  animation: aether-login-aurora 18s ease-in-out infinite reverse !important;
+}
+@keyframes aether-login-aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.1); }
+  66% { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+/* Login form headings */
+form:has(input[name="username"]) h1,
+form:has(input[name="username"]) h2,
+form:has(input[name="username"]) h3,
+form:has(input[name="email"]) h1,
+form:has(input[name="email"]) h2,
+form:has(input[name="email"]) h3,
+form:has(input[name="token"]) h1,
+form:has(input[name="token"]) h2,
+form:has(input[name="token"]) h3 {
+  font-family: var(--aether-font-display) !important;
+  font-weight: 800 !important;
+  font-size: 1.85rem !important;
+  color: var(--aether-text-strong) !important;
+  margin: 0 0 4px !important;
+  letter-spacing: -0.025em;
+  text-align: center;
+  line-height: 1.15 !important;
+}
+form:has(input[name="username"]) p,
+form:has(input[name="username"]) label,
+form:has(input[name="email"]) p,
+form:has(input[name="email"]) label,
+form:has(input[name="token"]) p,
+form:has(input[name="token"]) label {
+  color: var(--aether-text-soft) !important;
+}
+form:has(input[name="username"]) [class*="FormGroup"],
+form:has(input[name="email"]) [class*="FormGroup"],
+form:has(input[name="token"]) [class*="FormGroup"] {
+  margin-bottom: 18px !important;
+}
+form:has(input[name="username"]) [class*="FormGroup"] label,
+form:has(input[name="email"]) [class*="FormGroup"] label,
+form:has(input[name="token"]) [class*="FormGroup"] label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--aether-text-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 7px;
+}
+
+/* Login inputs */
+form:has(input[name="username"]) input[type="text"],
+form:has(input[name="username"]) input[type="password"],
+form:has(input[name="username"]) input[type="email"],
+form:has(input[name="email"]) input[type="text"],
+form:has(input[name="email"]) input[type="email"],
+form:has(input[name="token"]) input[type="text"] {
+  width: 100% !important;
+  padding: 0.95rem 1.15rem !important;
+  border-radius: 16px !important;
+  font-size: 0.95rem !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border: 1.5px solid var(--aether-input-border) !important;
+  color: var(--aether-input-text) !important;
+  box-shadow: none !important;
+  font-family: var(--aether-font-body) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+  display: block !important;
+}
+form:has(input[name="username"]) input:focus,
+form:has(input[name="email"]) input:focus,
+form:has(input[name="token"]) input:focus {
+  border-color: var(--aether-accent-1) !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--aether-accent-1) 16%, transparent) !important;
+  outline: none !important;
+}
+
+/* Login submit button */
+form:has(input[name="username"]) button[type="submit"],
+form:has(input[name="email"]) button[type="submit"],
+form:has(input[name="token"]) button[type="submit"] {
+  width: 100% !important;
+  padding: 1rem 1.2rem !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  margin-top: 12px !important;
+  border-radius: 16px !important;
+  letter-spacing: 0.02em;
+  background-image: var(--aether-accent-grad) !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: 0 12px 28px -8px color-mix(in srgb, var(--aether-accent-1) 70%, transparent) !important;
+  cursor: pointer !important;
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+  font-family: var(--aether-font-body) !important;
+  position: relative;
+  overflow: hidden;
+}
+form:has(input[name="username"]) button[type="submit"]::before,
+form:has(input[name="email"]) button[type="submit"]::before,
+form:has(input[name="token"]) button[type="submit"]::before {
+  content: '' !important;
+  position: absolute !important; inset: 0 !important;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%) !important;
+  transform: translateX(-100%) !important;
+  transition: transform 0.6s ease !important;
+  pointer-events: none !important;
+}
+form:has(input[name="username"]) button[type="submit"]:hover::before,
+form:has(input[name="email"]) button[type="submit"]:hover::before,
+form:has(input[name="token"]) button[type="submit"]:hover::before { transform: translateX(100%) !important; }
+form:has(input[name="username"]) button[type="submit"]:hover,
+form:has(input[name="email"]) button[type="submit"]:hover,
+form:has(input[name="token"]) button[type="submit"]:hover { filter: brightness(1.08) !important; transform: translateY(-1px) !important; }
+form:has(input[name="username"]) button[type="submit"]:disabled,
+form:has(input[name="email"]) button[type="submit"]:disabled,
+form:has(input[name="token"]) button[type="submit"]:disabled { opacity: 0.6 !important; cursor: not-allowed !important; }
+
+/* Login footer */
+form:has(input[name="username"]) ~ footer,
+form:has(input[name="email"]) ~ footer,
+form:has(input[name="token"]) ~ footer,
+form:has(input[name="username"]) + footer,
+form:has(input[name="email"]) + footer,
+form:has(input[name="token"]) + footer,
+[class*="LoginFormContainer"] footer,
+[class*="LoginContainer"] footer {
+  text-align: center !important;
+  font-size: 11px !important;
+  color: var(--aether-text-muted) !important;
+  margin-top: 24px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid var(--aether-divider-soft) !important;
+  letter-spacing: 0.01em;
+}
+form:has(input[name="username"]) a,
+form:has(input[name="email"]) a,
+form:has(input[name="token"]) a,
+[class*="LoginFormContainer"] a,
+[class*="LoginContainer"] a {
+  color: var(--aether-accent-1) !important;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+form:has(input[name="username"]) a:hover,
+form:has(input[name="email"]) a:hover,
+form:has(input[name="token"]) a:hover { opacity: 0.8; }
+
+/* Recaptcha scaling */
+form:has(input[name="username"]) [class*="recaptcha"],
+form:has(input[name="username"]) [class*="Reaptcha"],
+form:has(input[name="email"]) [class*="recaptcha"],
+form:has(input[name="email"]) [class*="Reaptcha"],
+form:has(input[name="token"]) [class*="recaptcha"],
+form:has(input[name="token"]) [class*="Reaptcha"] {
+  transform: scale(0.92);
+  transform-origin: 0 0;
+}
+
+/* Login alert / flash */
+form:has(input[name="username"]) [class*="FlashMessageRender"],
+form:has(input[name="email"]) [class*="FlashMessageRender"],
+form:has(input[name="token"]) [class*="FlashMessageRender"],
+form:has(input[name="username"]) [class*="alert"],
+form:has(input[name="email"]) [class*="alert"],
+form:has(input[name="token"]) [class*="alert"] {
+  background: color-mix(in srgb, var(--aether-glass-bg) 80%, transparent) !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  border-left: 3px solid var(--aether-starting) !important;
+  color: var(--aether-text-strong) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  margin-bottom: 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+/* Dark-mode adjustments for login inputs */
+:root.aether-dark form:has(input[name="username"]) input,
+html[data-aether-theme="dark"] form:has(input[name="username"]) input,
+:root.aether-dark form:has(input[name="email"]) input,
+html[data-aether-theme="dark"] form:has(input[name="email"]) input,
+:root.aether-dark form:has(input[name="token"]) input,
+html[data-aether-theme="dark"] form:has(input[name="token"]) input {
+  background: rgba(15, 22, 44, 0.65) !important;
+  border-color: rgba(122, 162, 255, 0.25) !important;
+  color: var(--aether-text-strong) !important;
+}
+:root.aether-dark form:has(input[name="username"]) input:focus,
+html[data-aether-theme="dark"] form:has(input[name="username"]) input:focus,
+:root.aether-dark form:has(input[name="email"]) input:focus,
+html[data-aether-theme="dark"] form:has(input[name="email"]) input:focus,
+:root.aether-dark form:has(input[name="token"]) input:focus,
+html[data-aether-theme="dark"] form:has(input[name="token"]) input:focus {
+  background: rgba(15, 22, 44, 0.9) !important;
+  border-color: var(--aether-accent-1) !important;
+}
+
+/* =========================================================
+   AETHER SIDEBAR (custom injected via JS) — z-index 50
+   ========================================================= */
+#aether-sidebar {
+  position: fixed; top: 12px; left: 12px; bottom: 12px;
+  width: 256px; z-index: 50;
+  display: flex; flex-direction: column;
+  background: var(--aether-glass-bg-strong);
+  -webkit-backdrop-filter: var(--aether-glass-blur);
+  backdrop-filter: var(--aether-glass-blur);
+  border: 1px solid var(--aether-glass-border);
+  border-radius: var(--aether-radius-card);
+  box-shadow: var(--aether-shadow);
+  color: var(--aether-text-strong);
+  padding: 16px 14px 14px;
+  font-family: var(--aether-font-body);
+  overflow: hidden;
+  transform: translateX(0);
+  transition: transform 0.45s var(--aether-ease), box-shadow 0.45s var(--aether-ease);
+}
+#aether-sidebar.aether-collapsed { transform: translateX(-280px); }
+#aether-sidebar::before {
+  content: '';
+  position: absolute; inset: -50% -50% auto auto;
+  width: 220px; height: 220px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--aether-accent-1) 30%, transparent), transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+#aether-sidebar > * { position: relative; z-index: 1; }
+
+.aether-sidebar-logo { display: flex; align-items: center; gap: 11px; padding: 4px 2px 14px; }
+.aether-sidebar-logo .aether-logo-mark {
+  width: 36px; height: 36px; border-radius: 11px;
+  background: var(--aether-accent-grad);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; box-shadow: var(--aether-glow); flex: none;
+  font-weight: 800; font-family: var(--aether-font-display);
+  overflow: hidden;
+}
+.aether-sidebar-logo .aether-logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+.aether-sidebar-logo .aether-logo-mark svg { width: 20px; height: 20px; }
+.aether-sidebar-logo .aether-logo-text { font-family: var(--aether-font-display); font-weight: 800; font-size: 16px; line-height: 1; color: var(--aether-text-strong); letter-spacing: -0.01em; }
+.aether-sidebar-logo .aether-logo-sub { font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--aether-text-muted); margin-top: 4px; }
+
+.aether-sidebar-divider { height: 1px; margin: 6px 4px 10px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--aether-accent-1) 35%, transparent), transparent); }
+
+.aether-sidebar-nav { flex: 1; padding: 4px 0; overflow-y: auto; min-height: 0; }
+.aether-nav-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 12px; border-radius: 11px;
+  color: var(--aether-text-soft);
+  font-size: 12.5px; font-weight: 600;
+  text-decoration: none; margin-bottom: 2px;
+  transition: all 0.2s ease; position: relative;
+}
+.aether-nav-item:hover { color: var(--aether-accent-1); background: var(--aether-accent-soft); }
+.aether-nav-item.aether-active { background: var(--aether-accent-grad); color: #fff; box-shadow: var(--aether-glow); }
+.aether-nav-item.aether-nav-admin { color: var(--aether-text-soft); }
+.aether-nav-item.aether-nav-admin:hover { color: var(--aether-accent-1); }
+.aether-nav-item.aether-nav-admin.aether-active { background: var(--aether-accent-grad); color: #fff; }
+.aether-nav-item svg { width: 16px; height: 16px; flex: none; }
+.aether-nav-item .aether-nav-badge { margin-left: auto; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.25); letter-spacing: 0.08em; color: #fff; }
+
+.aether-sidebar-footer { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--aether-divider-soft); flex: none; }
+.aether-nav-item.aether-nav-footer { color: var(--aether-text-soft); padding: 8px 12px; }
+.aether-nav-item.aether-nav-footer:hover { color: var(--aether-accent-1); background: var(--aether-accent-soft); }
+
+/* Hamburger toggle — morphs into N letter */
+#aether-sidebar-toggle {
+  position: fixed; top: 18px; left: 18px; z-index: 51;
+  width: 38px; height: 38px; border-radius: 11px;
+  border: 1px solid var(--aether-glass-border);
+  background: var(--aether-glass-bg-strong);
+  -webkit-backdrop-filter: var(--aether-glass-blur);
+  backdrop-filter: var(--aether-glass-blur);
+  box-shadow: var(--aether-shadow);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--aether-text-strong); font-family: inherit; padding: 0;
+  transition: transform 0.45s var(--aether-ease), left 0.45s var(--aether-ease), background-color 0.2s ease, box-shadow 0.2s ease;
+  transform-origin: center center;
+}
+#aether-sidebar-toggle:hover { transform: scale(1.05) !important; box-shadow: var(--aether-shadow-lift) !important; }
+#aether-sidebar-toggle:active { transform: scale(0.95) !important; }
+#aether-sidebar-toggle svg { width: 18px; height: 18px; }
+.aether-sidebar-open #aether-sidebar-toggle { left: 280px; }
+#aether-sidebar-toggle .aether-bar-1, #aether-sidebar-toggle .aether-bar-2, #aether-sidebar-toggle .aether-bar-3 {
+  transform-origin: center center;
+  transition: transform 0.5s var(--aether-ease), opacity 0.3s ease;
+}
+.aether-sidebar-open #aether-sidebar-toggle .aether-bar-1 { transform: translate(2px, 0) rotate(31deg) scaleX(0.75); transform-origin: 4px 6px; }
+.aether-sidebar-open #aether-sidebar-toggle .aether-bar-2 { opacity: 0; transform: scaleX(0); }
+.aether-sidebar-open #aether-sidebar-toggle .aether-bar-3 { transform: translateY(0); }
+
+/* =========================================================
+   THEME TOGGLE BUTTON
+   ========================================================= */
+#aether-theme-toggle {
+  position: fixed !important; bottom: 20px !important; right: 20px !important;
+  z-index: 60 !important;
+  width: 48px !important; height: 48px !important; border-radius: 50% !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  background: var(--aether-glass-bg-strong) !important;
+  -webkit-backdrop-filter: var(--aether-glass-blur) !important; backdrop-filter: var(--aether-glass-blur) !important;
+  box-shadow: var(--aether-shadow) !important;
+  cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  color: var(--aether-text-strong) !important; padding: 0 !important; font: inherit; outline: none;
+  transition: transform 0.4s var(--aether-ease), background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+#aether-theme-toggle:hover { transform: scale(1.08) rotate(15deg) !important; box-shadow: var(--aether-shadow-lift) !important; background: var(--aether-accent-grad) !important; color: #fff !important; }
+#aether-theme-toggle:active { transform: scale(0.95) !important; }
+#aether-theme-toggle svg { width: 22px !important; height: 22px !important; transition: transform 0.4s var(--aether-ease); }
+#aether-theme-toggle .aether-icon-sun, #aether-theme-toggle .aether-icon-moon { display: none; }
+:root.aether-light #aether-theme-toggle .aether-icon-moon, html[data-aether-theme="light"] #aether-theme-toggle .aether-icon-moon { display: block; }
+:root.aether-dark #aether-theme-toggle .aether-icon-sun, html[data-aether-theme="dark"] #aether-theme-toggle .aether-icon-sun { display: block; }
+:root.aether-light #aether-theme-toggle .aether-icon-sun, html[data-aether-theme="light"] #aether-theme-toggle .aether-icon-sun { display: none; }
+:root.aether-dark #aether-theme-toggle .aether-icon-moon, html[data-aether-theme="dark"] #aether-theme-toggle .aether-icon-moon { display: none; }
+
+/* =========================================================
+   ADMIN (AdminLTE) — Aether glass for admin pages
+   ========================================================= */
+body.skin-blue .main-header, body.skin-blue .main-header .navbar, .main-header {
+  background: var(--aether-glass-bg) !important;
+  -webkit-backdrop-filter: var(--aether-glass-blur) !important;
+  backdrop-filter: var(--aether-glass-blur) !important;
+  border-bottom: 1px solid var(--aether-glass-border) !important;
+  color: var(--aether-text-strong) !important;
+  box-shadow: var(--aether-shadow) !important;
+}
+.main-header .logo { background: var(--aether-glass-bg-strong) !important; color: var(--aether-text-strong) !important; border-right: 1px solid var(--aether-glass-border) !important; }
+.main-sidebar, .skin-blue .main-sidebar { background: var(--aether-glass-bg-strong) !important; -webkit-backdrop-filter: var(--aether-glass-blur) !important; backdrop-filter: var(--aether-glass-blur) !important; border-right: 1px solid var(--aether-glass-border) !important; }
+.main-sidebar .sidebar-menu > li > a, .sidebar-menu > li > a { color: var(--aether-text-soft) !important; border-radius: var(--aether-radius-ctl); transition: background 0.2s ease, color 0.2s ease; }
+.main-sidebar .sidebar-menu > li > a:hover { background: var(--aether-accent-soft) !important; color: var(--aether-accent-1) !important; }
+.main-sidebar .sidebar-menu > li.active > a { background: var(--aether-accent-grad) !important; color: #fff !important; box-shadow: var(--aether-glow) !important; }
+.main-sidebar .sidebar-menu > li > a > .fa, .main-sidebar .sidebar-menu > li > a > .glyphicon, .main-sidebar .sidebar-menu > li > a > .ion { color: var(--aether-accent-1) !important; }
+.main-sidebar .sidebar-menu > li.active > a > .fa { color: #fff !important; }
+.box, .panel {
+  background: var(--aether-glass-bg) !important;
+  -webkit-backdrop-filter: var(--aether-glass-blur) !important;
+  backdrop-filter: var(--aether-glass-blur) !important;
+  border: 1px solid var(--aether-glass-border) !important;
+  border-radius: var(--aether-radius-card) !important;
+  box-shadow: var(--aether-shadow) !important;
+  color: var(--aether-text) !important;
+}
+.box-header { color: var(--aether-text-strong) !important; border-bottom: 1px solid var(--aether-divider) !important; }
+.box-title { color: var(--aether-text-strong) !important; font-family: var(--aether-font-display) !important; }
+.content-wrapper { background: transparent !important; color: var(--aether-text) !important; }
+.content-header { background: transparent !important; color: var(--aether-text-strong) !important; }
+.content-header h1 { color: var(--aether-text-strong) !important; font-family: var(--aether-font-display) !important; }
+.breadcrumb { color: var(--aether-text-muted) !important; }
+.breadcrumb > li > a { color: var(--aether-accent-1) !important; }
+
+html, body, .ContentBox, aside, nav, header, .box, .glass, .glass-deep, .aether-card, input, button, select, textarea, table, a, p, span, li, h1, h2, h3, h4, h5, h6, #aether-sidebar, .aether-nav-item, .aether-btn { transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

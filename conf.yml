@@ -1,0 +1,51 @@
+# =====================================================
+#  Aether Theme — Pterodactyl Blueprint Extension v3.0.0
+#
+#  Path layout (flat at zip root, symlinked by Blueprint):
+#    public/         -> public/extensions/aether/        (web-accessible)
+#      aether.css         /extensions/aether/aether.css
+#      aether.js          /extensions/aether/aether.js
+#      aether-default-logo.svg
+#    dashboard/      -> blueprint dashboard wrapper, copied to
+#                       resources/views/blueprint/dashboard/wrappers/aether.blade.php
+#                       + rendered into the dashboard content area
+#    admin/          -> admin view + controller
+#    views/preview.blade.php  -> blueprint view, accessible at /extensions/aether/preview
+#    routes/web.php  -> /preview route, Blueprint loads with /aether prefix
+#    assets/icon.svg -> extension icon
+# =====================================================
+info:
+  name: 'Aether Theme'
+  identifier: 'aether'
+  description: 'A soft-blue glassmorphism theme for Pterodactyl, ported from chaeulso/astro. Custom Aether sidebar, animated sky (sun+clouds / stars+moon), dark mode, accent customizer, brand customizer, editable login page (title/subtitle/logo), full-page live preview with 5 server variations, stat cards with sparklines, node stats widget, activity feed, Aether-styled modals and forms. Pterodactyl topbar fully removed.'
+  flags: ''
+  version: '3.0.0'
+  target: 'beta-2026-06'
+  author: 'chaeulso / aether port'
+  icon: 'assets/icon.svg'
+  website: 'https://github.com/chaeulso/astro'
+
+admin:
+  view: 'admin/view.blade.php'
+  controller: 'admin/Controller.php'
+  css: 'admin/admin.css'
+  wrapper: 'admin/wrapper.blade.php'
+
+dashboard:
+  css: 'public/aether.css'
+  wrapper: 'dashboard/wrapper.blade.php'
+  components: ''
+
+data:
+  directory: ''
+  public: 'public'
+  console: ''
+
+requests:
+  views: 'views'
+  app: ''
+  routers:
+    web: 'routes/web.php'
+
+database:
+  migrations: ''

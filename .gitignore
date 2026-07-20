@@ -1,0 +1,25 @@
+# Build artifacts
+*.blueprint
+*.zip
+*.bak
+*.tmp
+~*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test
+_render_test.html
+/test/
+/tmp/
